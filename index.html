@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASRS-18 - Uso Clínico</title>
+
+  <!-- PWA -->
+  <meta name="theme-color" content="#2c3e50" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; color: #333; }
+    .container { max-width: 800px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    h1 { color: #2c3e50; text-align: center; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+    .info { background-color: #e8f4f8; padding: 15px; border-left: 5px solid #3498db; margin-bottom: 20px; font-size: 0.95em; }
+    .part-header { background-color: #2c3e50; color: white; padding: 10px; margin-top: 20px; border-radius: 5px; }
+    .question { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+    .question-text { font-weight: 600; margin-bottom: 8px; display: block; }
+    .options { display: flex; flex-wrap: wrap; gap: 10px; }
+    .options label { cursor: pointer; display: flex; align-items: center; background: #fafafa; padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 0.95em; }
+    .options input { margin-right: 6px; }
+
+    .btn-calc { display: block; width: 100%; padding: 15px; background-color: #27ae60; color: white; font-size: 1.1em; border: none; border-radius: 5px; cursor: pointer; margin-top: 20px; transition: background 0.3s; }
+    .btn-calc:hover { background-color: #219150; }
+    .btn-clear { background-color: #e74c3c; margin-top: 10px; font-size: 1em; padding: 10px; }
+    .btn-clear:hover { background-color: #c0392b; }
+
+    #result-area { margin-top: 30px; display: none; border: 2px solid #2c3e50; border-radius: 8px; overflow: hidden; }
+    .result-header { background-color: #2c3e50; color: white; padding: 15px; text-align: center; font-size: 1.2em; font-weight: bold; }
+    .result-body { padding: 20px; background-color: #fff; }
+    .score-box { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 10px; padding: 10px; background: #f9f9f9; border-radius: 4px; }
+    .highlight { font-weight: bold; color: #2980b9; }
+    .interpretation { margin-top: 15px; padding: 10px; border-radius: 4px; line-height: 1.35; }
+    .positive { background-color: #ffe6e6; border-left: 5px solid #e74c3c; color: #c0392b; }
+    .negative { background-color: #e8f8f5; border-left: 5px solid #27ae60; color: #1f8a5a; }
+
+    .warn { background: #fff3cd; border: 1px solid #ffeeba; color: #856404; padding: 10px; border-radius: 6px; margin-top: 12px; display: none; }
+    .warn ul { margin: 8px 0 0 18px; }
+
+    /* Campos e modo */
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-weight: 600; font-size: 0.95em; color: #2c3e50; }
+    .field input, .field textarea {
+      padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 1em; background: #fff;
+    }
+    .field textarea { min-height: 90px; resize: vertical; }
+
+    .mode-box { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px; }
+    .mode-pill { display:flex; gap:8px; align-items:center; padding:8px 10px; border:1px solid #ddd; border-radius:999px; background:#fff; }
+    .mode-pill input { margin:0; }
+    .hide { display:none !important; }
+
+    @media (max-width: 600px) {
+      .options label { width: 100%; }
+      .field-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>ASRS-18 (Autoavaliação TDAH)</h1>
+
+    <div class="info">
+      <strong>Instruções:</strong> Selecione a opção que melhor descreve como o paciente se sentiu e se comportou nos últimos 6 meses.
+      <br><br>
+      <em>Nota: Instrumento de rastreio e auxílio diagnóstico. Não substitui avaliação clínica completa.</em>
+    </div>
+
+    <!-- Campos + Modo -->
+    <div class="field-grid">
+      <div class="field">
+        <label for="patientId">Identificação do paciente (iniciais / código)</label>
+        <input id="patientId" type="text" placeholder="Ex.: J.V.C.N. / 00123" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="assessmentDate">Data</label>
+        <input id="assessmentDate" type="date">
+      </div>
+    </div>
+
+    <div class="mode-box">
+      <div class="mode-pill">
+        <input type="radio" name="appMode" id="modeProfessional" value="professional" checked>
+        <label for="modeProfessional">Modo Profissional</label>
+      </div>
+      <div class="mode-pill">
+        <input type="radio" name="appMode" id="modePatient" value="patient">
+        <label for="modePatient">Modo Paciente</label>
+      </div>
+    </div>
+
+    <div id="obs-wrapper" class="field" style="margin-top:12px;">
+      <label for="clinicalNotes">Observações clínicas (opcional)</label>
+      <textarea id="clinicalNotes" placeholder="Ex.: queixa principal, prejuízo funcional, comorbidades, curso temporal, hipótese clínica, plano."></textarea>
+    </div>
+
+    <form id="asrsForm">
+      <div class="part-header">PARTE A - Sintomas de Desatenção e Hiperatividade (Preditivos)</div>
+      <div id="part-a-container"></div>
+
+      <div class="part-header">PARTE B - Sintomas Adicionais</div>
+      <div id="part-b-container"></div>
+
+      <div id="missing-warning" class="warn"></div>
+
+      <button type="button" class="btn-calc" onclick="calculateScore()">CALCULAR RESULTADO</button>
+      <button type="button" class="btn-calc btn-clear" onclick="resetForm()">LIMPAR FORMULÁRIO</button>
+    </form>
+
+    <div id="result-area">
+      <div class="result-header">Interpretação</div>
+      <div class="result-body">
+        <div class="score-box">
+          <span>Score Parte A (Critério Diagnóstico):</span>
+          <span id="scoreA" class="highlight">0</span>
+        </div>
+        <div class="score-box">
+          <span>Score Total (Sintomas Marcados):</span>
+          <span id="scoreTotal" class="highlight">0</span>
+        </div>
+
+        <div id="final-interpretation" class="interpretation"></div>
+
+        <button type="button"
+                class="btn-calc"
+                style="background-color:#3498db;margin-top:15px"
+                onclick="printReport()">
+          GERAR RELATÓRIO / IMPRIMIR
+        </button>
+
+        <p style="font-size: 0.85em; color: #666; margin-top: 15px;">
+          *Critério Parte A: 4 ou mais respostas na área sombreada indicam alta probabilidade de TDAH.<br>
+          *Parte B fornece pistas adicionais sobre intensidade e extensão dos sintomas.
+        </p>
+      </div>
+    </div>
+
+    <div style="margin-top:30px;text-align:center;font-size:0.85em;color:#666;">
+      <strong>Dr. Suerbeson Andrade da Rocha</strong><br>
+      Médico Psiquiatra · CRM 5843/RN
+    </div>
+  </div>
+
+  <script>
+    // PWA: registra o service worker (offline + instalável)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+      });
+    }
+
+    // Perguntas oficiais ASRS-18
+    const questions = [
+      "1. Com que frequência você tem dificuldade para finalizar os detalhes finais de um projeto, uma vez que as partes desafiadoras já foram terminadas?",
+      "2. Com que frequência você tem dificuldade para organizar as coisas quando tem que fazer uma tarefa que exige organização?",
+      "3. Com que frequência você tem problemas para lembrar de compromissos ou obrigações?",
+      "4. Quando você tem uma tarefa que exige muita reflexão, com que frequência você evita ou adia o início?",
+      "5. Com que frequência você fica mexendo as mãos ou os pés quando tem que ficar sentado por muito tempo?",
+      "6. Com que frequência você se sente excessivamente ativo e compelido a fazer coisas, como se estivesse 'com um motor ligado'?",
+      "7. Com que frequência você comete erros por falta de atenção quando tem que trabalhar em um projeto chato ou difícil?",
+      "8. Com que frequência você tem dificuldade para manter a atenção quando está fazendo um trabalho chato ou repetitivo?",
+      "9. Com que frequência você tem dificuldade para se concentrar no que as pessoas dizem, mesmo quando estão falando diretamente com você?",
+      "10. Com que frequência você perde ou tem dificuldade para encontrar coisas em casa ou no trabalho?",
+      "11. Com que frequência você se distrai com atividades ou barulhos ao seu redor?",
+      "12. Com que frequência você se levanta da cadeira em reuniões ou em outras situações onde deveria ficar sentado?",
+      "13. Com que frequência você se sente inquieto ou agitado?",
+      "14. Com que frequência você tem dificuldade para sossegar e relaxar quando tem tempo livre?",
+      "15. Com que frequência você fala demais em situações sociais?",
+      "16. Quando você está em uma conversa, com que frequência você termina as frases das pessoas antes delas?",
+      "17. Com que frequência você tem dificuldade para esperar a sua vez em situações onde as pessoas estão em filas?",
+      "18. Com que frequência você interrompe os outros quando eles estão ocupados?"
+    ];
+
+    // 0=Nunca, 1=Raramente, 2=Algumas vezes, 3=Frequentemente, 4=Muito frequentemente
+    const optionsText = ["Nunca", "Raramente", "Algumas vezes", "Frequentemente", "Muito frequentemente"];
+
+    // Limiar "área sombreada" por item (ASRS v1.1 Screener)
+    const threshold = [
+      2, 2, 2, // Q1-3
+      3, 3, 3, // Q4-6
+      2, 2,    // Q7-8
+      3, 3, 3, // Q9-11
+      2,       // Q12
+      3, 3, 3, 3, 3, 3 // Q13-18
+    ];
+
+    function renderQuestions() {
+      const partA = document.getElementById('part-a-container');
+      const partB = document.getElementById('part-b-container');
+
+      questions.forEach((q, index) => {
+        const div = document.createElement('div');
+        div.className = 'question';
+
+        let html = `<span class="question-text">${q}</span><div class="options">`;
+
+        optionsText.forEach((opt, optIndex) => {
+          html += `
+            <label>
+              <input type="radio" name="q${index}" value="${optIndex}">
+              ${opt}
+            </label>
+          `;
+        });
+
+        html += `</div>`;
+        div.innerHTML = html;
+
+        if (index < 6) partA.appendChild(div);
+        else partB.appendChild(div);
+      });
+    }
+
+    function getAnswerValue(i) {
+      const radios = document.getElementsByName(`q${i}`);
+      for (const r of radios) if (r.checked) return parseInt(r.value, 10);
+      return -1;
+    }
+
+    function setDefaultDate() {
+      const el = document.getElementById("assessmentDate");
+      if (!el.value) {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        el.value = `${yyyy}-${mm}-${dd}`;
+      }
+    }
+
+    function getMode() {
+      const checked = document.querySelector('input[name="appMode"]:checked');
+      return checked ? checked.value : "professional";
+    }
+
+    function applyModeUI() {
+      const mode = getMode();
+      const obsWrapper = document.getElementById("obs-wrapper");
+
+      if (mode === "patient") obsWrapper.classList.add("hide");
+      else obsWrapper.classList.remove("hide");
+
+      const resultArea = document.getElementById("result-area");
+      if (resultArea.style.display === "block") updateInterpretationText();
+    }
+
+    document.addEventListener("change", (e) => {
+      if (e.target && e.target.name === "appMode") applyModeUI();
+    });
+
+    function updateInterpretationText() {
+      const mode = getMode();
+      const scoreA_text = document.getElementById('scoreA').innerText; // "X / 6"
+      const scoreA = parseInt(scoreA_text.split("/")[0].trim(), 10);
+
+      const interpDiv = document.getElementById('final-interpretation');
+
+      if (scoreA >= 4) {
+        interpDiv.className = 'interpretation positive';
+
+        if (mode === "professional") {
+          interpDiv.innerHTML = `<strong>RASTREIO POSITIVO:</strong> Parte A com <strong>${scoreA}</strong> sintomas significativos.<br>
+          Sugere alta probabilidade de TDAH em adultos. Recomenda-se investigação clínica detalhada (prejuízo funcional, curso temporal, comorbidades e diferencial).`;
+        } else {
+          interpDiv.innerHTML = `<strong>Rastreio positivo:</strong> você marcou vários itens importantes.<br>
+          Isso <strong>não confirma diagnóstico</strong>, mas sugere que vale discutir esses sintomas com um profissional para avaliação completa.`;
+        }
+      } else {
+        interpDiv.className = 'interpretation negative';
+
+        if (mode === "professional") {
+          interpDiv.innerHTML = `<strong>RASTREIO NEGATIVO:</strong> Parte A com <strong>${scoreA}</strong> sintomas significativos.<br>
+          Menor probabilidade de TDAH, salvo sintomas relevantes (Parte B) com prejuízo funcional e consistência clínica.`;
+        } else {
+          interpDiv.innerHTML = `<strong>Rastreio negativo:</strong> poucos itens principais foram marcados.<br>
+          Se ainda houver queixas importantes (atenção, organização, impulsividade, prejuízo no dia a dia), converse com um profissional.`;
+        }
+      }
+    }
+
+    function calculateScore() {
+      let scoreA = 0;
+      let totalSignificant = 0;
+
+      const missing = [];
+      for (let i = 0; i < 18; i++) {
+        const val = getAnswerValue(i);
+        if (val === -1) missing.push(i + 1);
+      }
+
+      const warn = document.getElementById('missing-warning');
+      if (missing.length > 0) {
+        warn.style.display = 'block';
+        warn.innerHTML = `
+          <strong>Complete as perguntas antes de calcular.</strong>
+          <div>Faltando: ${missing.length} item(ns).</div>
+          <ul>${missing.slice(0, 12).map(n => `<li>Pergunta ${n}</li>`).join('')}${missing.length > 12 ? `<li>... +${missing.length - 12} item(ns)</li>` : ''}</ul>
+        `;
+        warn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      } else {
+        warn.style.display = 'none';
+        warn.innerHTML = '';
+      }
+
+      for (let i = 0; i < 18; i++) {
+        const val = getAnswerValue(i);
+        if (val >= threshold[i]) {
+          totalSignificant++;
+          if (i < 6) scoreA++;
+        }
+      }
+
+      document.getElementById('result-area').style.display = 'block';
+      document.getElementById('scoreA').innerText = `${scoreA} / 6`;
+      document.getElementById('scoreTotal').innerText = `${totalSignificant} / 18`;
+
+      updateInterpretationText();
+      document.getElementById('result-area').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetForm() {
+      document.getElementById("asrsForm").reset();
+      document.getElementById("result-area").style.display = "none";
+      const warn = document.getElementById('missing-warning');
+      warn.style.display = 'none';
+      warn.innerHTML = '';
+      setDefaultDate();
+      applyModeUI();
+      window.scrollTo(0, 0);
+    }
+
+    function getPositiveItems() {
+      const positives = [];
+      for (let i = 0; i < 18; i++) {
+        const val = getAnswerValue(i);
+        if (val >= threshold[i]) {
+          positives.push({
+            number: i + 1,
+            question: questions[i],
+            answerValue: val,
+            answerText: optionsText[val],
+            cutoff: threshold[i]
+          });
+        }
+      }
+      return positives;
+    }
+
+    function formatPositiveItemsHTML(positives) {
+      if (!positives.length) return `<p>— Nenhum item atingiu o limiar clínico (“área sombreada”).</p>`;
+
+      const partA = positives.filter(p => p.number <= 6);
+      const partB = positives.filter(p => p.number > 6);
+
+      const renderList = (arr) => `
+        <ol style="margin:8px 0 0 18px;">
+          ${arr.map(p => `
+            <li style="margin-bottom:8px;">
+              <div><strong>${p.question}</strong></div>
+              <div>Resposta: <strong>${p.answerText}</strong> (cutoff: ${optionsText[p.cutoff]})</div>
+            </li>
+          `).join("")}
+        </ol>
+      `;
+
+      return `
+        <div>
+          <p><strong>Total de itens positivos:</strong> ${positives.length} / 18</p>
+
+          <div style="margin-top:10px;">
+            <p style="margin:0;"><strong>Parte A (1–6):</strong> ${partA.length} / 6</p>
+            ${partA.length ? renderList(partA) : "<p>— Nenhum item positivo na Parte A.</p>"}
+          </div>
+
+          <div style="margin-top:14px;">
+            <p style="margin:0;"><strong>Parte B (7–18):</strong> ${partB.length} / 12</p>
+            ${partB.length ? renderList(partB) : "<p>— Nenhum item positivo na Parte B.</p>"}
+          </div>
+        </div>
+      `;
+    }
+
+    function printReport() {
+      const mode = getMode();
+
+      const scoreA = document.getElementById("scoreA").innerText;
+      const scoreTotal = document.getElementById("scoreTotal").innerText;
+      const interpretation = document.getElementById("final-interpretation").innerHTML;
+
+      const patientId = (document.getElementById("patientId").value || "").trim();
+      const dateISO = document.getElementById("assessmentDate").value;
+      const clinicalNotes = (document.getElementById("clinicalNotes").value || "").trim();
+
+      const dateBR = dateISO
+        ? new Date(dateISO + "T00:00:00").toLocaleDateString("pt-BR")
+        : new Date().toLocaleDateString("pt-BR");
+
+      const generatedAt = new Date().toLocaleString("pt-BR");
+
+      const positives = getPositiveItems();
+      const positivesHTML = formatPositiveItemsHTML(positives);
+
+      const reportWindow = window.open("", "_blank");
+
+      const notesBlock = (mode === "professional")
+        ? `
+          <div class="box">
+            <h3>Observações clínicas</h3>
+            <p style="white-space:pre-wrap;">${clinicalNotes ? clinicalNotes : "—"}</p>
+          </div>
+        `
+        : "";
+
+      const positivesBlock = (mode === "professional")
+        ? `
+          <div class="box">
+            <h3>Itens positivos (atingiram cutoff / “área sombreada”)</h3>
+            ${positivesHTML}
+          </div>
+        `
+        : "";
+
+      const patientBlock = `
+        <div class="box">
+          <p><strong>Identificação do paciente:</strong> ${patientId ? patientId : "—"}</p>
+          <p><strong>Data do preenchimento:</strong> ${dateBR}</p>
+          <p><strong>Gerado em:</strong> ${generatedAt}</p>
+        </div>
+      `;
+
+      const disclaimer = (mode === "professional")
+        ? `Instrumento de rastreio para TDAH em adultos (ASRS-18 – OMS). Este resultado não substitui avaliação clínica completa e deve ser interpretado no contexto clínico global.`
+        : `Este questionário é um instrumento de rastreio. O resultado não confirma diagnóstico. Se houver prejuízo no dia a dia, procure avaliação profissional.`;
+
+      reportWindow.document.write(`
+        <html lang="pt-BR">
+        <head>
+          <title>Relatório ASRS-18</title>
+          <style>
+            body { font-family: Arial, sans-serif; padding: 30px; color:#333; }
+            h1 { color:#2c3e50; margin-bottom: 8px; }
+            .sub { color:#666; margin-top:0; }
+            .box { border:1px solid #ccc; padding:15px; margin-top:15px; border-radius: 8px; }
+            .footer { margin-top:30px; font-size:0.9em; color:#444; }
+            hr { border:0; border-top:1px solid #ddd; margin:20px 0; }
+          </style>
+        </head>
+        <body>
+          <h1>Relatório ASRS-18 – ${mode === "professional" ? "Uso Clínico" : "Resultado do Questionário"}</h1>
+          <p class="sub">${mode === "professional" ? "Modo Profissional" : "Modo Paciente"}</p>
+
+          ${patientBlock}
+
+          <div class="box">
+            <h3>Escores</h3>
+            <p><strong>Score Parte A:</strong> ${scoreA}</p>
+            <p><strong>Score Total:</strong> ${scoreTotal}</p>
+          </div>
+
+          <div class="box">
+            <h3>Interpretação</h3>
+            ${interpretation}
+          </div>
+
+          ${positivesBlock}
+          ${notesBlock}
+
+          <div class="footer">
+            <p>${disclaimer}</p>
+
+            ${mode === "professional" ? `
+              <hr>
+              <p>
+                <strong>Dr. Suerbeson Andrade da Rocha</strong><br>
+                Médico Psiquiatra<br>
+                CRM 5843/RN
+              </p>
+            ` : ""}
+          </div>
+        </body>
+        </html>
+      `);
+
+      reportWindow.document.close();
+      reportWindow.focus();
+      reportWindow.print();
+    }
+
+    // Inicializa
+    renderQuestions();
+    setDefaultDate();
+    applyModeUI();
+  </script>
+</body>
+</html>
