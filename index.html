@@ -1,502 +1,79 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ASRS-18 - Uso Clínico</title>
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; frame-src 'none'; script-src 'self' 'unsafe-inline'; font-src data:; manifest-src 'self'; worker-src 'self'">
+<meta name="theme-color" content="#2c4d38">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="asrs-icon-192.png">
+<link rel="apple-touch-icon" href="asrs-icon-192.png">
+<title>ASRS-18 Brasil | Apoio à avaliação clínica</title>
+<style>
+[hidden]{display:none!important}:root{color-scheme:light;--paper:#f5f1e8;--white:#fffef9;--ink:#171a16;--deep:#2c4d38;--lime:#bccf3a;--line:#d5dccb;--muted:#546356;--warn:#7b421c}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--deep);font-weight:650}header{background:var(--deep);color:white;padding:28px 20px 29px;border-bottom:6px solid var(--lime)}.wrap{max-width:960px;margin:auto}h1{font-size:clamp(24px,4vw,38px);line-height:1.15;margin:7px 0 8px;letter-spacing:-.035em}h2{font-size:22px;margin:0 0 8px;letter-spacing:-.025em}h3{font-size:16px;margin:0 0 7px}.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:750;color:#e1ee95}header p{margin:0;color:#e1eadd}.badge{display:inline-block;background:#e9edb8;color:#314222;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}.main{padding:20px 16px 36px;display:grid;gap:16px}.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 3px 12px #2c4d3809}.intro{border-left:5px solid var(--lime)}p{margin:8px 0}small,.muted{color:var(--muted);font-size:13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields label,.notes label{display:block;font-size:13px;font-weight:700;color:var(--deep)}input,select,textarea{font:inherit;display:block;background:#fff;color:var(--ink);border:1px solid #a6b2a6;border-radius:9px;padding:10px 11px;min-height:44px;width:100%;margin-top:4px}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #55751f;outline-offset:2px}textarea{min-height:92px;resize:vertical}.scoregrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}fieldset{min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px;margin:0}legend{font-weight:800;color:var(--deep);padding:0 5px;font-size:16px}.item{display:grid;grid-template-columns:66px 1fr;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #e6e9e0}.item:last-child{border:0}.item label{font-weight:700;font-size:14px;color:var(--deep)}.item select{margin:0}.progress{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;margin:12px 0 5px}.track{height:10px;background:#e4e8d9;border-radius:50px;overflow:hidden;margin-bottom:15px}.track span{display:block;height:100%;background:#5b7730;transition:width .15s; width:0}.resultGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.scoreBox{background:#edf1df;border:1px solid #d6dfc9;padding:14px;border-radius:12px}.scoreBox strong{font-size:34px;line-height:1.1;display:block;color:var(--deep)}.scoreBox p{margin:4px 0 0;font-size:14px}.warn{color:var(--warn);background:#fff4dc;border:1px solid #e5c797;border-radius:9px;padding:10px 12px;font-size:14px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}button{min-height:46px;border:0;background:var(--deep);color:white;border-radius:10px;padding:11px 17px;font:inherit;font-weight:750;cursor:pointer}button.secondary{background:#e7ebdc;color:var(--deep);border:1px solid #c1cdbd}button:disabled{opacity:.45;cursor:not-allowed}.report{display:none}.report table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0}.report td,.report th{border-bottom:1px solid #ccc;padding:5px 6px;text-align:left}.report th{background:#eef0e5}.report p{white-space:pre-wrap;overflow-wrap:anywhere}.credit{margin:20px 0 0;font-weight:700;color:var(--deep)}.reportOnly{display:none}footer{font-size:13px;color:var(--muted);padding:0 5px}
+@media(max-width:620px){.fields,.scoregrid,.resultGrid{grid-template-columns:1fr}.card{padding:16px}.main{padding:14px 12px 26px}.item{grid-template-columns:65px 1fr}.actions button{flex:1}header{padding:22px 16px}.scoreBox strong{font-size:30px}}
+@media print{@page{size:A4;margin:12mm}body{background:white;color:#000;font:11pt/1.35 system-ui,sans-serif}header,.main,body>footer{display:none!important}.reportOnly{display:block!important}.report{display:block!important;max-width:none;padding:0;margin:0}.report h1{font-size:20pt;color:#173723}.report h2{font-size:14pt}.report table{font-size:11pt;page-break-inside:auto}.report tr{break-inside:avoid}.report small{font-size:9pt}.report .credit{color:#173723}#reportIncomplete[hidden],#printContent[hidden]{display:none!important}.resultGrid{grid-template-columns:1fr 1fr}.scoreBox{break-inside:avoid}.report a{color:black;text-decoration:none}.report .scoreBox strong{font-size:22pt}}
 
-  <!-- PWA -->
-  <meta name="theme-color" content="#2c3e50" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon-192.png" />
-  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+.form-split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:15px;align-items:start}
+.answer-pane .scoregrid{grid-template-columns:1fr}
+.reference{border:1px solid var(--line);border-radius:12px;background:#fafbf6;padding:12px;min-width:0;position:sticky;top:8px}
+.ref-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ref-head h3{margin:0}
+.ref-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ref-actions button{font-size:14px;padding:8px 12px}
+.file-label{display:block;margin:10px 0 3px;font-size:13px;color:var(--deep);font-weight:700}
+#referenceFile{font-size:13px;padding:7px;min-height:35px}
+#refFrame{width:100%;height:510px;background:white;border:1px solid var(--line);border-radius:8px;margin-top:8px}
+#refImage{max-width:100%;height:auto;margin-top:8px;border:1px solid var(--line)}
+.pdfScroll{height:470px;overflow:auto;border-radius:8px;background:#fff;border:1px solid var(--line)}
+#pdfCanvas{display:block;max-width:none}.zoomBar{display:flex;gap:5px;align-items:center;justify-content:space-between;font-size:13px;margin:8px 0}.zoomBar button{min-height:36px;padding:6px 8px;font-size:13px}
+@media(max-width:760px){.form-split{grid-template-columns:1fr}.reference{position:sticky;top:0;z-index:8;max-height:56vh;overflow:auto;padding:9px;box-shadow:0 3px 9px #0002}.pdfScroll,#refFrame{height:34vh;min-height:180px}.answer-pane .scoregrid{grid-template-columns:1fr}.reference:has(#refImage:not([hidden])) #refImage{max-height:34vh;object-fit:contain}.reference .ref-head h3{font-size:14px}} .ref-options summary{font-size:13px;font-weight:700;color:var(--deep);cursor:pointer;padding:8px 0 2px}.ref-options{margin-top:5px}
 
-  <style>
-    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; color: #333; }
-    .container { max-width: 800px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-    h1 { color: #2c3e50; text-align: center; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
-    .info { background-color: #e8f4f8; padding: 15px; border-left: 5px solid #3498db; margin-bottom: 20px; font-size: 0.95em; }
-    .part-header { background-color: #2c3e50; color: white; padding: 10px; margin-top: 20px; border-radius: 5px; }
-    .question { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
-    .question-text { font-weight: 600; margin-bottom: 8px; display: block; }
-    .options { display: flex; flex-wrap: wrap; gap: 10px; }
-    .options label { cursor: pointer; display: flex; align-items: center; background: #fafafa; padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 0.95em; }
-    .options input { margin-right: 6px; }
-
-    .btn-calc { display: block; width: 100%; padding: 15px; background-color: #27ae60; color: white; font-size: 1.1em; border: none; border-radius: 5px; cursor: pointer; margin-top: 20px; transition: background 0.3s; }
-    .btn-calc:hover { background-color: #219150; }
-    .btn-clear { background-color: #e74c3c; margin-top: 10px; font-size: 1em; padding: 10px; }
-    .btn-clear:hover { background-color: #c0392b; }
-
-    #result-area { margin-top: 30px; display: none; border: 2px solid #2c3e50; border-radius: 8px; overflow: hidden; }
-    .result-header { background-color: #2c3e50; color: white; padding: 15px; text-align: center; font-size: 1.2em; font-weight: bold; }
-    .result-body { padding: 20px; background-color: #fff; }
-    .score-box { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 10px; padding: 10px; background: #f9f9f9; border-radius: 4px; }
-    .highlight { font-weight: bold; color: #2980b9; }
-    .interpretation { margin-top: 15px; padding: 10px; border-radius: 4px; line-height: 1.35; }
-    .positive { background-color: #ffe6e6; border-left: 5px solid #e74c3c; color: #c0392b; }
-    .negative { background-color: #e8f8f5; border-left: 5px solid #27ae60; color: #1f8a5a; }
-
-    .warn { background: #fff3cd; border: 1px solid #ffeeba; color: #856404; padding: 10px; border-radius: 6px; margin-top: 12px; display: none; }
-    .warn ul { margin: 8px 0 0 18px; }
-
-    /* Campos e modo */
-    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    .field label { font-weight: 600; font-size: 0.95em; color: #2c3e50; }
-    .field input, .field textarea {
-      padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 1em; background: #fff;
-    }
-    .field textarea { min-height: 90px; resize: vertical; }
-
-    .mode-box { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px; }
-    .mode-pill { display:flex; gap:8px; align-items:center; padding:8px 10px; border:1px solid #ddd; border-radius:999px; background:#fff; }
-    .mode-pill input { margin:0; }
-    .hide { display:none !important; }
-
-    @media (max-width: 600px) {
-      .options label { width: 100%; }
-      .field-grid { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-
+.direct{grid-template-columns:1fr;gap:25px}.direct>fieldset{padding:14px;border:1px solid var(--line);border-radius:12px}.direct>fieldset>legend{font-size:18px;padding:0 8px}.question{margin:14px 0 8px;padding:15px 12px 13px;background:#fff;border:1px solid #dfe6d9;border-radius:12px}.question-title{font-size:16px;color:var(--ink);font-weight:650;line-height:1.45;padding:0 4px;display:flex;gap:9px;align-items:baseline;width:100%}.item-number{background:#e9efdb;color:var(--deep);font-size:13px;min-width:31px;text-align:center;padding:3px 6px;border-radius:7px;flex-shrink:0}.choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:9px}.choice{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:7px;border:1px solid #b4c2b0;padding:11px 8px;border-radius:10px;min-height:48px;background:#fff;font-size:14px;line-height:1.25;cursor:pointer;overflow-wrap:anywhere}.choice input{width:17px;height:17px;min-height:0;margin:0;accent-color:#2c4d38;flex-shrink:0}.choice:has(input:checked){background:#e7efc6;border:2px solid #54742b;padding:10px 7px;color:#253b21;font-weight:700}.choice:has(input:focus-visible){outline:3px solid #55751f;outline-offset:2px}.ref-summary{cursor:pointer;color:var(--deep);font-weight:700;font-size:14px}.report th:nth-child(1){width:7%}.report th:nth-child(3){width:20%}.report th:nth-child(4){width:10%}
+@media(max-width:680px){.choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.choice:last-child{grid-column:1/-1}.choice{min-height:45px;font-size:14px}.question{padding:10px 9px}.question-title{font-size:16px}.direct>fieldset{padding:9px}.direct>fieldset>legend{font-size:16px}.direct{gap:18px}}
+@media print{.report table{font-size:9.5pt}.report td,.report th{padding:4px}.report h2{break-after:avoid}}
+</style></head>
 <body>
-  <div class="container">
-    <h1>ASRS-18 (Autoavaliação TDAH)</h1>
-
-    <div class="info">
-      <strong>Instruções:</strong> Selecione a opção que melhor descreve como o paciente se sentiu e se comportou nos últimos 6 meses.
-      <br><br>
-      <em>Nota: Instrumento de rastreio e auxílio diagnóstico. Não substitui avaliação clínica completa.</em>
-    </div>
-
-    <!-- Campos + Modo -->
-    <div class="field-grid">
-      <div class="field">
-        <label for="patientId">Identificação do paciente (iniciais / código)</label>
-        <input id="patientId" type="text" placeholder="Ex.: J.V.C.N. / 00123" autocomplete="off">
-      </div>
-
-      <div class="field">
-        <label for="assessmentDate">Data</label>
-        <input id="assessmentDate" type="date">
-      </div>
-    </div>
-
-    <div class="mode-box">
-      <div class="mode-pill">
-        <input type="radio" name="appMode" id="modeProfessional" value="professional" checked>
-        <label for="modeProfessional">Modo Profissional</label>
-      </div>
-      <div class="mode-pill">
-        <input type="radio" name="appMode" id="modePatient" value="patient">
-        <label for="modePatient">Modo Paciente</label>
-      </div>
-    </div>
-
-    <div id="obs-wrapper" class="field" style="margin-top:12px;">
-      <label for="clinicalNotes">Observações clínicas (opcional)</label>
-      <textarea id="clinicalNotes" placeholder="Ex.: queixa principal, prejuízo funcional, comorbidades, curso temporal, hipótese clínica, plano."></textarea>
-    </div>
-
-    <form id="asrsForm">
-      <div class="part-header">PARTE A - Sintomas de Desatenção e Hiperatividade (Preditivos)</div>
-      <div id="part-a-container"></div>
-
-      <div class="part-header">PARTE B - Sintomas Adicionais</div>
-      <div id="part-b-container"></div>
-
-      <div id="missing-warning" class="warn"></div>
-
-      <button type="button" class="btn-calc" onclick="calculateScore()">CALCULAR RESULTADO</button>
-      <button type="button" class="btn-calc btn-clear" onclick="resetForm()">LIMPAR FORMULÁRIO</button>
-    </form>
-
-    <div id="result-area">
-      <div class="result-header">Interpretação</div>
-      <div class="result-body">
-        <div class="score-box">
-          <span>Score Parte A (Critério Diagnóstico):</span>
-          <span id="scoreA" class="highlight">0</span>
-        </div>
-        <div class="score-box">
-          <span>Score Total (Sintomas Marcados):</span>
-          <span id="scoreTotal" class="highlight">0</span>
-        </div>
-
-        <div id="final-interpretation" class="interpretation"></div>
-
-        <button type="button"
-                class="btn-calc"
-                style="background-color:#3498db;margin-top:15px"
-                onclick="printReport()">
-          GERAR RELATÓRIO / IMPRIMIR
-        </button>
-
-        <p style="font-size: 0.85em; color: #666; margin-top: 15px;">
-          *Critério Parte A: 4 ou mais respostas na área sombreada indicam alta probabilidade de TDAH.<br>
-          *Parte B fornece pistas adicionais sobre intensidade e extensão dos sintomas.
-        </p>
-      </div>
-    </div>
-
-    <div style="margin-top:30px;text-align:center;font-size:0.85em;color:#666;">
-      <strong>Dr. Suerbeson Andrade da Rocha</strong><br>
-      Médico Psiquiatra · CRM 5843/RN
-    </div>
-  </div>
-
-  <script>
-    // PWA: registra o service worker (offline + instalável)
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
-      });
-    }
-
-    // Perguntas oficiais ASRS-18
-    const questions = [
-      "1. Com que frequência você tem dificuldade para finalizar os detalhes finais de um projeto, uma vez que as partes desafiadoras já foram terminadas?",
-      "2. Com que frequência você tem dificuldade para organizar as coisas quando tem que fazer uma tarefa que exige organização?",
-      "3. Com que frequência você tem problemas para lembrar de compromissos ou obrigações?",
-      "4. Quando você tem uma tarefa que exige muita reflexão, com que frequência você evita ou adia o início?",
-      "5. Com que frequência você fica mexendo as mãos ou os pés quando tem que ficar sentado por muito tempo?",
-      "6. Com que frequência você se sente excessivamente ativo e compelido a fazer coisas, como se estivesse 'com um motor ligado'?",
-      "7. Com que frequência você comete erros por falta de atenção quando tem que trabalhar em um projeto chato ou difícil?",
-      "8. Com que frequência você tem dificuldade para manter a atenção quando está fazendo um trabalho chato ou repetitivo?",
-      "9. Com que frequência você tem dificuldade para se concentrar no que as pessoas dizem, mesmo quando estão falando diretamente com você?",
-      "10. Com que frequência você perde ou tem dificuldade para encontrar coisas em casa ou no trabalho?",
-      "11. Com que frequência você se distrai com atividades ou barulhos ao seu redor?",
-      "12. Com que frequência você se levanta da cadeira em reuniões ou em outras situações onde deveria ficar sentado?",
-      "13. Com que frequência você se sente inquieto ou agitado?",
-      "14. Com que frequência você tem dificuldade para sossegar e relaxar quando tem tempo livre?",
-      "15. Com que frequência você fala demais em situações sociais?",
-      "16. Quando você está em uma conversa, com que frequência você termina as frases das pessoas antes delas?",
-      "17. Com que frequência você tem dificuldade para esperar a sua vez em situações onde as pessoas estão em filas?",
-      "18. Com que frequência você interrompe os outros quando eles estão ocupados?"
-    ];
-
-    // 0=Nunca, 1=Raramente, 2=Algumas vezes, 3=Frequentemente, 4=Muito frequentemente
-    const optionsText = ["Nunca", "Raramente", "Algumas vezes", "Frequentemente", "Muito frequentemente"];
-
-    // Limiar "área sombreada" por item (ASRS v1.1 Screener)
-    const threshold = [
-      2, 2, 2, // Q1-3
-      3, 3, 3, // Q4-6
-      2, 2,    // Q7-8
-      3, 3, 3, // Q9-11
-      2,       // Q12
-      3, 3, 3, 3, 3, 3 // Q13-18
-    ];
-
-    function renderQuestions() {
-      const partA = document.getElementById('part-a-container');
-      const partB = document.getElementById('part-b-container');
-
-      questions.forEach((q, index) => {
-        const div = document.createElement('div');
-        div.className = 'question';
-
-        let html = `<span class="question-text">${q}</span><div class="options">`;
-
-        optionsText.forEach((opt, optIndex) => {
-          html += `
-            <label>
-              <input type="radio" name="q${index}" value="${optIndex}">
-              ${opt}
-            </label>
-          `;
-        });
-
-        html += `</div>`;
-        div.innerHTML = html;
-
-        if (index < 6) partA.appendChild(div);
-        else partB.appendChild(div);
-      });
-    }
-
-    function getAnswerValue(i) {
-      const radios = document.getElementsByName(`q${i}`);
-      for (const r of radios) if (r.checked) return parseInt(r.value, 10);
-      return -1;
-    }
-
-    function setDefaultDate() {
-      const el = document.getElementById("assessmentDate");
-      if (!el.value) {
-        const d = new Date();
-        const yyyy = d.getFullYear();
-        const mm = String(d.getMonth() + 1).padStart(2, "0");
-        const dd = String(d.getDate()).padStart(2, "0");
-        el.value = `${yyyy}-${mm}-${dd}`;
-      }
-    }
-
-    function getMode() {
-      const checked = document.querySelector('input[name="appMode"]:checked');
-      return checked ? checked.value : "professional";
-    }
-
-    function applyModeUI() {
-      const mode = getMode();
-      const obsWrapper = document.getElementById("obs-wrapper");
-
-      if (mode === "patient") obsWrapper.classList.add("hide");
-      else obsWrapper.classList.remove("hide");
-
-      const resultArea = document.getElementById("result-area");
-      if (resultArea.style.display === "block") updateInterpretationText();
-    }
-
-    document.addEventListener("change", (e) => {
-      if (e.target && e.target.name === "appMode") applyModeUI();
-    });
-
-    function updateInterpretationText() {
-      const mode = getMode();
-      const scoreA_text = document.getElementById('scoreA').innerText; // "X / 6"
-      const scoreA = parseInt(scoreA_text.split("/")[0].trim(), 10);
-
-      const interpDiv = document.getElementById('final-interpretation');
-
-      if (scoreA >= 4) {
-        interpDiv.className = 'interpretation positive';
-
-        if (mode === "professional") {
-          interpDiv.innerHTML = `<strong>RASTREIO POSITIVO:</strong> Parte A com <strong>${scoreA}</strong> sintomas significativos.<br>
-          Sugere alta probabilidade de TDAH em adultos. Recomenda-se investigação clínica detalhada (prejuízo funcional, curso temporal, comorbidades e diferencial).`;
-        } else {
-          interpDiv.innerHTML = `<strong>Rastreio positivo:</strong> você marcou vários itens importantes.<br>
-          Isso <strong>não confirma diagnóstico</strong>, mas sugere que vale discutir esses sintomas com um profissional para avaliação completa.`;
-        }
-      } else {
-        interpDiv.className = 'interpretation negative';
-
-        if (mode === "professional") {
-          interpDiv.innerHTML = `<strong>RASTREIO NEGATIVO:</strong> Parte A com <strong>${scoreA}</strong> sintomas significativos.<br>
-          Menor probabilidade de TDAH, salvo sintomas relevantes (Parte B) com prejuízo funcional e consistência clínica.`;
-        } else {
-          interpDiv.innerHTML = `<strong>Rastreio negativo:</strong> poucos itens principais foram marcados.<br>
-          Se ainda houver queixas importantes (atenção, organização, impulsividade, prejuízo no dia a dia), converse com um profissional.`;
-        }
-      }
-    }
-
-    function calculateScore() {
-      let scoreA = 0;
-      let totalSignificant = 0;
-
-      const missing = [];
-      for (let i = 0; i < 18; i++) {
-        const val = getAnswerValue(i);
-        if (val === -1) missing.push(i + 1);
-      }
-
-      const warn = document.getElementById('missing-warning');
-      if (missing.length > 0) {
-        warn.style.display = 'block';
-        warn.innerHTML = `
-          <strong>Complete as perguntas antes de calcular.</strong>
-          <div>Faltando: ${missing.length} item(ns).</div>
-          <ul>${missing.slice(0, 12).map(n => `<li>Pergunta ${n}</li>`).join('')}${missing.length > 12 ? `<li>... +${missing.length - 12} item(ns)</li>` : ''}</ul>
-        `;
-        warn.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
-      } else {
-        warn.style.display = 'none';
-        warn.innerHTML = '';
-      }
-
-      for (let i = 0; i < 18; i++) {
-        const val = getAnswerValue(i);
-        if (val >= threshold[i]) {
-          totalSignificant++;
-          if (i < 6) scoreA++;
-        }
-      }
-
-      document.getElementById('result-area').style.display = 'block';
-      document.getElementById('scoreA').innerText = `${scoreA} / 6`;
-      document.getElementById('scoreTotal').innerText = `${totalSignificant} / 18`;
-
-      updateInterpretationText();
-      document.getElementById('result-area').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function resetForm() {
-      document.getElementById("asrsForm").reset();
-      document.getElementById("result-area").style.display = "none";
-      const warn = document.getElementById('missing-warning');
-      warn.style.display = 'none';
-      warn.innerHTML = '';
-      setDefaultDate();
-      applyModeUI();
-      window.scrollTo(0, 0);
-    }
-
-    function getPositiveItems() {
-      const positives = [];
-      for (let i = 0; i < 18; i++) {
-        const val = getAnswerValue(i);
-        if (val >= threshold[i]) {
-          positives.push({
-            number: i + 1,
-            question: questions[i],
-            answerValue: val,
-            answerText: optionsText[val],
-            cutoff: threshold[i]
-          });
-        }
-      }
-      return positives;
-    }
-
-    function formatPositiveItemsHTML(positives) {
-      if (!positives.length) return `<p>— Nenhum item atingiu o limiar clínico (“área sombreada”).</p>`;
-
-      const partA = positives.filter(p => p.number <= 6);
-      const partB = positives.filter(p => p.number > 6);
-
-      const renderList = (arr) => `
-        <ol style="margin:8px 0 0 18px;">
-          ${arr.map(p => `
-            <li style="margin-bottom:8px;">
-              <div><strong>${p.question}</strong></div>
-              <div>Resposta: <strong>${p.answerText}</strong> (cutoff: ${optionsText[p.cutoff]})</div>
-            </li>
-          `).join("")}
-        </ol>
-      `;
-
-      return `
-        <div>
-          <p><strong>Total de itens positivos:</strong> ${positives.length} / 18</p>
-
-          <div style="margin-top:10px;">
-            <p style="margin:0;"><strong>Parte A (1–6):</strong> ${partA.length} / 6</p>
-            ${partA.length ? renderList(partA) : "<p>— Nenhum item positivo na Parte A.</p>"}
-          </div>
-
-          <div style="margin-top:14px;">
-            <p style="margin:0;"><strong>Parte B (7–18):</strong> ${partB.length} / 12</p>
-            ${partB.length ? renderList(partB) : "<p>— Nenhum item positivo na Parte B.</p>"}
-          </div>
-        </div>
-      `;
-    }
-
-    function printReport() {
-      const mode = getMode();
-
-      const scoreA = document.getElementById("scoreA").innerText;
-      const scoreTotal = document.getElementById("scoreTotal").innerText;
-      const interpretation = document.getElementById("final-interpretation").innerHTML;
-
-      const patientId = (document.getElementById("patientId").value || "").trim();
-      const dateISO = document.getElementById("assessmentDate").value;
-      const clinicalNotes = (document.getElementById("clinicalNotes").value || "").trim();
-
-      const dateBR = dateISO
-        ? new Date(dateISO + "T00:00:00").toLocaleDateString("pt-BR")
-        : new Date().toLocaleDateString("pt-BR");
-
-      const generatedAt = new Date().toLocaleString("pt-BR");
-
-      const positives = getPositiveItems();
-      const positivesHTML = formatPositiveItemsHTML(positives);
-
-      const reportWindow = window.open("", "_blank");
-
-      const notesBlock = (mode === "professional")
-        ? `
-          <div class="box">
-            <h3>Observações clínicas</h3>
-            <p style="white-space:pre-wrap;">${clinicalNotes ? clinicalNotes : "—"}</p>
-          </div>
-        `
-        : "";
-
-      const positivesBlock = (mode === "professional")
-        ? `
-          <div class="box">
-            <h3>Itens positivos (atingiram cutoff / “área sombreada”)</h3>
-            ${positivesHTML}
-          </div>
-        `
-        : "";
-
-      const patientBlock = `
-        <div class="box">
-          <p><strong>Identificação do paciente:</strong> ${patientId ? patientId : "—"}</p>
-          <p><strong>Data do preenchimento:</strong> ${dateBR}</p>
-          <p><strong>Gerado em:</strong> ${generatedAt}</p>
-        </div>
-      `;
-
-      const disclaimer = (mode === "professional")
-        ? `Instrumento de rastreio para TDAH em adultos (ASRS-18 – OMS). Este resultado não substitui avaliação clínica completa e deve ser interpretado no contexto clínico global.`
-        : `Este questionário é um instrumento de rastreio. O resultado não confirma diagnóstico. Se houver prejuízo no dia a dia, procure avaliação profissional.`;
-
-      reportWindow.document.write(`
-        <html lang="pt-BR">
-        <head>
-          <title>Relatório ASRS-18</title>
-          <style>
-            body { font-family: Arial, sans-serif; padding: 30px; color:#333; }
-            h1 { color:#2c3e50; margin-bottom: 8px; }
-            .sub { color:#666; margin-top:0; }
-            .box { border:1px solid #ccc; padding:15px; margin-top:15px; border-radius: 8px; }
-            .footer { margin-top:30px; font-size:0.9em; color:#444; }
-            hr { border:0; border-top:1px solid #ddd; margin:20px 0; }
-          </style>
-        </head>
-        <body>
-          <h1>Relatório ASRS-18 – ${mode === "professional" ? "Uso Clínico" : "Resultado do Questionário"}</h1>
-          <p class="sub">${mode === "professional" ? "Modo Profissional" : "Modo Paciente"}</p>
-
-          ${patientBlock}
-
-          <div class="box">
-            <h3>Escores</h3>
-            <p><strong>Score Parte A:</strong> ${scoreA}</p>
-            <p><strong>Score Total:</strong> ${scoreTotal}</p>
-          </div>
-
-          <div class="box">
-            <h3>Interpretação</h3>
-            ${interpretation}
-          </div>
-
-          ${positivesBlock}
-          ${notesBlock}
-
-          <div class="footer">
-            <p>${disclaimer}</p>
-
-            ${mode === "professional" ? `
-              <hr>
-              <p>
-                <strong>Dr. Suerbeson Andrade da Rocha</strong><br>
-                Médico Psiquiatra<br>
-                CRM 5843/RN
-              </p>
-            ` : ""}
-          </div>
-        </body>
-        </html>
-      `);
-
-      reportWindow.document.close();
-      reportWindow.focus();
-      reportWindow.print();
-    }
-
-    // Inicializa
-    renderQuestions();
-    setDefaultDate();
-    applyModeUI();
-  </script>
-</body>
-</html>
+<header><div class="wrap"><div class="eyebrow">Saúde mental · Ferramenta de apoio</div><h1>ASRS-18 · Brasil</h1><p>Questionário de autorrelato · Preenchimento direto</p></div></header>
+<main class="main wrap" id="main">
+<section class="card intro"><span class="badge">Versão brasileira de referência · 2006</span><h2 style="margin-top:10px">Como responder</h2><p>Responda pensando em como você se sentiu e se comportou nos <strong>últimos seis meses</strong>. Marque uma opção em cada uma das 18 perguntas. Não há respostas certas ou erradas.</p><p class="muted">O resultado é um registro de sintomas para avaliação pelo profissional. Isoladamente, não estabelece diagnóstico de TDAH.</p><details><summary class="ref-summary">Sobre a referência brasileira</summary><p>Adaptação de Mattos e colaboradores (2006), Tabela 2, organizada em desatenção e hiperatividade/impulsividade. Confira o <a href="https://doi.org/10.1590/S0101-60832006000400004" target="_blank" rel="noopener noreferrer">artigo de origem</a>.</p></details></section>
+<form id="assessment" autocomplete="off">
+<section class="card" style="margin-bottom:16px"><h2>1 · Identificação</h2><div class="fields"><label for="person">Nome ou código (opcional)<input id="person" maxlength="120" placeholder="Prefira um código"></label><label for="date">Data da avaliação<input id="date" type="date"></label><label for="age">Idade em anos (opcional)<input id="age" type="number" min="18" max="120" step="1" placeholder="18 ou mais"></label><label for="source">Tipo de preenchimento<select id="source"><option>Autorrelato do adulto</option><option>Autorrelato transcrito pelo profissional</option></select></label></div><p class="muted">As respostas ficam somente na memória desta página, sem envio ao servidor e sem gravação automática. Ao exportar ou imprimir, proteja os dados pessoais.</p></section>
+<section class="card" style="margin-bottom:16px"><h2>2 · Respostas do formulário brasileiro</h2><p class="muted">Leia cada pergunta e toque na opção correspondente à sua frequência. Nenhuma resposta é pré-marcada.</p><div class="progress"><strong id="progressText" aria-live="polite">0 de 18 respondidos</strong><span id="pct">0%</span></div><div class="track" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0" id="track"><span id="fill"></span></div><div class="scoregrid direct"><fieldset id="groupA"><legend>Parte A · Desatenção</legend></fieldset><fieldset id="groupB"><legend>Parte B · Hiperatividade / impulsividade</legend></fieldset></div></section>
+<section class="card" style="margin-bottom:16px"><h2>3 · Resultados</h2><div id="status" class="warn" role="status">Complete os 18 itens para gerar os resultados.</div><div id="results" hidden><div class="resultGrid" style="margin-top:14px"><div class="scoreBox"><h3>Desatenção</h3><strong id="aRaw">—</strong><p id="aFreq">—</p></div><div class="scoreBox"><h3>Hiperatividade / impulsividade</h3><strong id="bRaw">—</strong><p id="bFreq">—</p></div></div><p id="summary"></p><p class="muted">Itens positivos: respostas “Frequentemente” (3) ou “Muito frequentemente” (4), somadas separadamente em cada domínio (0–9). As opções 0, 1 e 2 não contam como positivas. Escore bruto: soma das frequências 0–4 por domínio (0–36). O número de itens positivos não estabelece diagnóstico nem define apresentação clínica por si só.</p></div></section>
+<section class="card notes"><h2>4 · Observações e relatório</h2><label for="notes">Observações clínicas (opcional)</label><textarea id="notes" maxlength="3000" placeholder="Ex.: contexto, exemplos, prejuízos funcionais ou pontos a esclarecer."></textarea><div class="actions"><button type="button" id="print" disabled>Imprimir / salvar PDF</button><button type="button" id="reset" class="secondary">Nova avaliação</button></div><div class="muted" style="margin-top:12px">O relatório é atualizado a cada edição. O botão de impressão só é habilitado quando todos os itens estiverem respondidos e a idade informada, se houver, for compatível com adultos.</div></section>
+</form>
+<footer><strong>Dr. Suerbeson Rocha · Saúde Mental</strong><p>Instrumento de referência: Mattos P, Segenreich D, Saboya E, Louzã M, Dias G, Romano M. Rev Psiq Clín. 2006;33(4):188–194. <a href="https://doi.org/10.1590/S0101-60832006000400004" target="_blank" rel="noopener noreferrer">DOI</a>. A ferramenta não substitui o formulário original, a entrevista clínica ou a avaliação de diagnóstico diferencial. Não é uma validação psicométrica digital.</p><p>ASRS v1.1: direitos de New York University e President and Fellows of Harvard College. Reprodução digital autorizada conforme declaração do responsável. Versão digital brasileira. Consulte as <a href="https://adhdinadults.com/asrs-v1-1-translations/" target="_blank" rel="noopener noreferrer">condições de reprodução digital</a>.</p></footer>
+</main>
+<section class="report reportOnly" aria-label="Relatório para impressão">
+<h1>Registro de respostas · ASRS-18 Brasil</h1>
+<p><strong>Dr. Suerbeson Rocha | Saúde Mental</strong></p>
+<p id="reportIncomplete">Não há relatório completo disponível. Preencha todos os campos obrigatórios e confira as respostas.</p>
+<div id="printContent" hidden><p id="rIdentity"></p><h2>Resultados descritivos</h2><div class="resultGrid"><div class="scoreBox"><h3>Desatenção</h3><strong id="ra"></strong><p id="raf"></p></div><div class="scoreBox"><h3>Hiperatividade / impulsividade</h3><strong id="rb"></strong><p id="rbf"></p></div></div><p id="rSummary"></p>
+<p>Regra de contagem definida para este registro: itens com resposta 3 ou 4 são positivos; 0, 1 e 2 não são positivos. A soma de frequência e a contagem de itens positivos não estabelecem diagnóstico ou apresentação clínica por si sós.</p>
+<h2>Respostas transcritas</h2><table><thead><tr><th>Item</th><th>Pergunta</th><th>Resposta</th><th>Positivo</th></tr></thead><tbody id="rRows"></tbody></table>
+<h2>Observações clínicas</h2><p id="rNotes"></p><p><small>Referência: Mattos et al., Rev Psiq Clín. 2006;33(4):188–194. DOI: 10.1590/S0101-60832006000400004. Registro auxiliar independente; adaptação brasileira de referência. Confirmar início e evolução dos sintomas, comprometimento funcional, contextos e diagnósticos diferenciais durante a avaliação clínica.</small></p></div>
+</section>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), options=['Nunca','Raramente','Algumas vezes','Frequentemente','Muito frequentemente'];
+const questions=["Com que frequência você comete erros por falta de atenção quando tem de trabalhar num projeto chato ou difícil?", "Com que frequência você tem dificuldade para manter a atenção quando está fazendo um trabalho chato ou repetitivo?", "Com que frequência você tem dificuldade para se concentrar no que as pessoas dizem, mesmo quando elas estão falando diretamente com você?", "Com que frequência você deixa um projeto pela metade depois de já ter feito as partes mais difíceis?", "Com que frequência você tem dificuldade para fazer um trabalho que exige organização?", "Quando você precisa fazer algo que exige muita concentração, com que frequência você evita ou adia o início?", "Com que frequência você coloca as coisas fora do lugar ou tem dificuldade de encontrar as coisas em casa ou no trabalho?", "Com que frequência você se distrai com atividades ou barulho a sua volta?", "Com que frequência você tem dificuldade para lembrar de compromissos ou obrigações?", "Com que frequência você fica se mexendo na cadeira ou balançando as mãos ou os pés quando precisa ficar sentado (a) por muito tempo?", "Com que frequência você se levanta da cadeira em reuniões ou em outras situações onde deveria ficar sentado (a)?", "Com que frequência você se sente inquieto (a) ou agitado (a)?", "Com que frequência você tem dificuldade para sossegar e relaxar quando tem tempo livre para você?", "Com que frequência você se sente ativo (a) demais e necessitando fazer coisas, como se estivesse “com um motor ligado”?", "Com que frequência você se pega falando demais em situações sociais?", "Quando você está conversando, com que frequência você se pega terminando as frases das pessoas antes delas?", "Com que frequência você tem dificuldade para esperar nas situações onde cada um tem a sua vez?", "Com que frequência você interrompe os outros quando eles estão ocupados?"];
+const allIds=Array.from({length:18},(_,i)=>(i<9?'A':'B')+(i%9+1));
+function init(){for(let index=0;index<18;index++){const id=allIds[index],group=id[0],row=document.createElement('fieldset');row.className='question';const legend=document.createElement('legend');legend.className='question-title';const badge=document.createElement('span');badge.className='item-number';badge.textContent=id;const question=document.createElement('span');question.textContent=questions[index];legend.append(badge,question);const choices=document.createElement('div');choices.className='choices';options.forEach((label,n)=>{const choice=document.createElement('label');choice.className='choice';const radio=document.createElement('input');radio.type='radio';radio.name=id;radio.id=id+'_'+n;radio.value=String(n);radio.setAttribute('aria-label',id+' '+label);const caption=document.createElement('span');caption.textContent=label;choice.append(radio,caption);choices.append(choice)});row.append(legend,choices);$('group'+group).append(row);}}
+function localDate(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function score(values){if(values.length!==9||values.some(v=>!Number.isInteger(v)||v<0||v>4))throw new Error('Dados incompletos ou fora da faixa');return {raw:values.reduce((a,b)=>a+b,0),freq:values.filter(v=>v>=3).length}}
+function readValues(){return allIds.map(id=>{const selected=document.querySelector('input[name='+id+']:checked');return selected?Number(selected.value):null})}
+function formatDate(s){return s?s.split('-').reverse().join('/'):'Não informada'}
+function update(){const values=readValues(),done=values.filter(v=>v!==null).length;const ageValid=$('age').value===''?!$('age').validity.badInput:$('age').validity.valid;const dateValid=$('date').validity.valid;const complete=done===18&&ageValid&&dateValid;const percent=Math.round(done/18*100);$('progressText').textContent=done+' de 18 respondidos';$('pct').textContent=percent+'%';$('fill').style.width=percent+'%';$('track').setAttribute('aria-valuenow',String(done));$('results').hidden=!complete;$('printContent').hidden=!complete;$('reportIncomplete').hidden=complete;$('print').disabled=!complete;
+if(!complete){$('status').className='warn';$('status').textContent=done<18?'Faltam '+(18-done)+' itens para concluir.':!ageValid?'Informe uma idade válida de 18 a 120 anos ou deixe em branco.':'Confira a data.';['aRaw','aFreq','bRaw','bFreq','summary','ra','rb','raf','rbf','rSummary','rIdentity','rNotes','rRows'].forEach(id=>$(id).textContent='');return}
+const a=score(values.slice(0,9)),b=score(values.slice(9));
+$('status').className='badge';$('status').textContent='18/18 respostas registradas';
+const f=x=>x.freq+' de 9 itens positivos (respostas 3 ou 4)';
+$('aRaw').textContent=$('ra').textContent=a.raw+' / 36';$('bRaw').textContent=$('rb').textContent=b.raw+' / 36';$('aFreq').textContent=$('raf').textContent=f(a);$('bFreq').textContent=$('rbf').textContent=f(b);
+const desc='Total de itens positivos: '+(a.freq+b.freq)+' / 18. Soma bruta das frequências: '+(a.raw+b.raw)+' / 72. Esses totais não são pontos de corte diagnósticos.';
+$('summary').textContent=$('rSummary').textContent=desc;
+$('rIdentity').textContent='Identificação: '+($('person').value.trim()||'Não informada')+' | Data: '+formatDate($('date').value)+' | Idade: '+($('age').value||'Não informada')+' | '+$('source').value;
+$('rNotes').textContent=$('notes').value.trim()||'Não informadas.';
+$('rRows').textContent='';for(let i=0;i<18;i++){const tr=document.createElement('tr');for(const t of [allIds[i],questions[i],options[values[i]]+' ('+values[i]+')',values[i]>=3?'Sim':'Não']){const td=document.createElement('td');td.textContent=t;tr.append(td)}$('rRows').append(tr)}}
+init();$('date').value=localDate();$('assessment').addEventListener('input',update);$('assessment').addEventListener('change',update);$('print').addEventListener('click',()=>{update();if(!$('print').disabled)window.print()});window.addEventListener('beforeprint',update);$('reset').addEventListener('click',()=>{if(!confirm('Limpar todos os dados e iniciar nova avaliação?'))return;$('assessment').reset();$('date').value=localDate();update();window.scrollTo(0,0);$('person').focus()});window.addEventListener('pageshow',e=>{if(e.persisted){$('assessment').reset();$('date').value=localDate();update()}});update();
+</script>
+<script>
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+}
+</script></body></html>

@@ -1,13 +1,16 @@
 {
-  "name": "ASRS-18 - Uso Clínico (ASRS-TDAH)",
+  "id": "./index.html",
+  "name": "ASRS-18 Brasil | Saúde Mental",
   "short_name": "ASRS-TDAH",
+  "description": "Questionário brasileiro de autorrelato e registro descritivo dos sintomas.",
+  "lang": "pt-BR",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f7f6",
-  "theme_color": "#2c3e50",
-  "orientation": "portrait",
+  "background_color": "#f5f1e8",
+  "theme_color": "#2c4d38",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {"src": "asrs-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "asrs-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
   ]
 }
